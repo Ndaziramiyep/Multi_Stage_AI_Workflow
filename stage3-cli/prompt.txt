@@ -1,0 +1,27 @@
+STAGE 3 — CLI-BASED AI (e.g. Claude Code CLI, Gemini CLI)
+Goal: validate Stage 2's code against Stage 1's spec, close the loop
+without manual test-writing.
+
+--------------------------------------------------------------------
+PROMPT (run inside a CLI AI tool, given repo access):
+--------------------------------------------------------------------
+
+Read stage1-chat/output-spec.json and stage2-ide/task_manager.py.
+Write pytest tests in stage3-cli/test_task_manager.py that cover every
+item in the spec's "edge_cases" array. Run the tests. If any fail, fix
+task_manager.py (not the tests) so it matches the spec, then re-run
+until everything passes. Save the final test run output to
+stage3-cli/validation_report.md.
+
+--------------------------------------------------------------------
+COMMAND used to run this stage (tool-agnostic — any CLI that can run
+shell commands works):
+--------------------------------------------------------------------
+
+python -m pytest stage3-cli/test_task_manager.py -v
+
+--------------------------------------------------------------------
+OUTPUT: stage3-cli/test_task_manager.py + stage3-cli/validation_report.md
+--------------------------------------------------------------------
+This closes the loop: Chat defined the contract, the IDE implemented
+it, the CLI proved it holds.

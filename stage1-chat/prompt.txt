@@ -1,0 +1,28 @@
+STAGE 1 — CHAT-BASED AI (e.g. ChatGPT, Gemini Chat, Claude Chat)
+Goal: turn a plain-English feature request into a structured, machine-readable spec.
+
+--------------------------------------------------------------------
+PROMPT (paste into any chat-based AI tool):
+--------------------------------------------------------------------
+
+You are a software requirements analyst. I am building a small Python
+"Task Manager" module. I need a new feature: creating tasks with a
+priority level and a due date, checking whether a task is overdue,
+and filtering tasks by priority.
+
+Produce ONLY a JSON object (no prose) that specifies this feature so an
+engineer can implement it without asking follow-up questions. Include:
+- "feature": short name
+- "module": target file name
+- "functions": an array of objects, each with "name", "signature",
+  "description", "validation_rules" (if any), "returns", and "errors"
+  (if any)
+- "edge_cases": an array of concrete edge cases the implementation and
+  its tests must handle
+
+Keep it strict, unambiguous, and implementation-ready.
+
+--------------------------------------------------------------------
+OUTPUT: saved as stage1-chat/output-spec.json
+--------------------------------------------------------------------
+This JSON file is the hand-off artifact passed to Stage 2 (IDE-based AI).

@@ -1,0 +1,51 @@
+{
+  "feature": "Task priority and due-date validation",
+  "module": "task_manager.py",
+  "functions": [
+    {
+      "name": "add_task",
+      "signature": "add_task(title: str, priority: str, due_date: str) -> dict",
+      "description": "Creates and returns a new task with a title, priority level, and due date.",
+      "validation_rules": [
+        "title must be a non-empty string with at most 100 characters",
+        "priority must be one of: 'low', 'medium', 'high'",
+        "due_date must be an ISO 8601 date string (YYYY-MM-DD) and must not be earlier than today"
+      ],
+      "returns": "dict with keys: id, title, priority, due_date, created_at, completed (False)",
+      "errors": [
+        "ValueError if title is empty, not a string, or longer than 100 characters",
+        "ValueError if priority is not one of the allowed values",
+        "ValueError if due_date is not a valid ISO 8601 date or is earlier than today"
+      ]
+    },
+    {
+      "name": "is_overdue",
+      "signature": "is_overdue(task: dict) -> bool",
+      "description": "Returns True only if the task's due_date is strictly before today's date and the task is not completed.",
+      "returns": "bool",
+      "errors": []
+    },
+    {
+      "name": "list_by_priority",
+      "signature": "list_by_priority(tasks: list, priority: str) -> list",
+      "description": "Filters tasks matching the given priority and returns them sorted by due_date ascending.",
+      "returns": "list of task dicts",
+      "errors": [
+        "ValueError if priority is not one of: 'low', 'medium', 'high'"
+      ]
+    }
+  ],
+  "edge_cases": [
+    "Empty title raises ValueError",
+    "Title longer than 100 characters raises ValueError",
+    "Invalid priority value (e.g. 'urgent') raises ValueError",
+    "due_date in the past raises ValueError",
+    "due_date equal to today is allowed (boundary case)",
+    "Malformed due_date string (e.g. '2026/07/20') raises ValueError",
+    "is_overdue returns False for a completed task even if due_date has passed",
+    "is_overdue returns False when due_date is today",
+    "list_by_priority returns an empty list when no tasks match",
+    "list_by_priority result is sorted by due_date ascending",
+    "list_by_priority raises ValueError for an invalid priority filter"
+  ]
+}

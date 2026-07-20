@@ -1,0 +1,24 @@
+STAGE 2 — IDE-BASED AI (e.g. VS Code + GitHub Copilot Chat, Cursor)
+Goal: turn Stage 1's structured spec into real, integrated code.
+
+--------------------------------------------------------------------
+PROMPT (paste into the IDE AI chat panel, with output-spec.json open
+or attached as context):
+--------------------------------------------------------------------
+
+Using the attached JSON spec (stage1-chat/output-spec.json), implement
+stage2-ide/task_manager.py in Python. Requirements:
+
+- Implement every function listed in "functions" with the exact
+  signature, validation rules, return shape, and errors described.
+- Handle every case listed in "edge_cases".
+- Use only the Python standard library.
+- Give each task an auto-incrementing integer "id" and a
+  "created_at" timestamp (ISO 8601, UTC).
+- Keep the code in a single module, clearly organized, with short
+  docstrings only where the behavior isn't obvious from the code.
+
+--------------------------------------------------------------------
+OUTPUT: saved as stage2-ide/task_manager.py
+--------------------------------------------------------------------
+This file is the hand-off artifact passed to Stage 3 (CLI-based AI).
