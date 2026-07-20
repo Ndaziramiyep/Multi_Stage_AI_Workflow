@@ -48,6 +48,72 @@ docs/            WORKFLOW.md (diagram + step-by-step notes)
 run_workflow.py  chains all three stages, one pass/fail result
 ```
 
+## Examples
+
+### Creating a task
+
+```python
+from stage2_ide.task_manager import add_task
+
+task = add_task("Write report", priority="high", due_date="2026-12-01")
+# {
+#   'id': 1, 'title': 'Write report', 'priority': 'high',
+#   'due_date': '2026-12-01', 'created_at': '...', 'completed': False
+# }
+```
+
+### Validation errors
+
+```python
+add_task("", "high", "2026-12-01")        # ValueError: title must be a non-empty string
+add_task("Buy milk", "urgent", "2026-12-01") # ValueError: priority must be one of ('low', 'medium', 'high')
+add_task("Buy milk", "low", "2020-01-01")   # ValueError: due_date must not be earlier than today
+add_task("Buy milk", "low", "2026/12/01")   # ValueError: due_date must be an ISO 8601 date (YYYY-MM-DD)
+```
+
+### Checking if a task is overdue
+
+```python
+from stage2_ide.task_manager import is_overdue
+
+past_task = {"title": "Old task", "priority": "low", "due_date": "2020-01-01", "completed": False}
+is_overdue(past_task)   # True
+
+done_task = {**past_task, "completed": True}
+is_overdue(done_task)   # False — completed tasks are never overdue
+```
+
+### Filtering and sorting tasks by priority
+
+```python
+from stage2_ide.task_manager import list_by_priority
+
+tasks = [
+    {"title": "A", "priority": "high", "due_date": "2026-11-10", "completed": False},
+    {"title": "B", "priority": "low",  "due_date": "2026-09-01", "completed": False},
+    {"title": "C", "priority": "high", "due_date": "2026-08-15", "completed": False},
+]
+
+list_by_priority(tasks, "high")
+# [{'title': 'C', 'due_date': '2026-08-15', ...}, {'title': 'A', 'due_date': '2026-11-10', ...}]
+# Results are sorted by due_date ascending.
+```
+
+### Running the full workflow
+
+```
+python run_workflow.py
+```
+
+Expected output:
+
+```
+[1/3] Spec check ...  PASS
+[2/3] Implementation check ...  PASS
+[3/3] Running tests (pytest) ...  13 passed in 0.11s
+RESULT: PASS
+```
+
 ## How this meets the evaluation criteria
 
 - **Functionality** — `run_workflow.py` runs end-to-end; all 13 tests
