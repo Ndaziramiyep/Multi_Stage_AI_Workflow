@@ -1,1 +1,1 @@
-<img src="Workflow.png" width="800"/>
+<img src="Workflow.png" width="400"/>
