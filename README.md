@@ -1,2 +1,1 @@
-# prototype 
-![Workflow](Workflow.png)
+<img src="Workflow.png" width="800"/>
