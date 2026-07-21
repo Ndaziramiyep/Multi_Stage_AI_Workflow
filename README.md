@@ -2,7 +2,7 @@
 
 A working example of chaining outputs across three different AI UX
 types — **Chat → IDE → CLI** — to go from a plain-English feature
-request to tested, working code.
+request to tested, working code, using **Claude Chat → VS Code + GitHub Copilot → Claude CLI**.
 
 ## Problem chosen
 
@@ -14,13 +14,11 @@ overdue tasks, and filtering tasks by priority.
 
 | Stage | UX type | Tool example | Input | Output |
 |---|---|---|---|---|
-| 1 | Chat | ChatGPT / Gemini Chat / Claude Chat | Plain-English feature request | `stage1-chat/output-spec.json` |
-| 2 | IDE | VS Code + Copilot / Cursor | The JSON spec | `stage2-ide/task_manager.py` |
-| 3 | CLI | Claude Code CLI / Gemini CLI | The spec + the code | `stage3-cli/test_task_manager.py`, `stage3-cli/validation_report.md` |
+| 1 | Chat | Claude Chat | Plain-English feature request | `stage1-chat/output-spec.json` |
+| 2 | IDE | VS Code + GitHub Copilot | The JSON spec | `stage2-ide/task_manager.py` |
+| 3 | CLI | Claude CLI | The spec + the code | `stage3-cli/test_task_manager.py`, `stage3-cli/validation_report.md` |
 
-Each `prompt.txt` inside those folders is the exact prompt used at that
-stage, so the workflow can be reproduced with any tool in that UX
-category.
+Each `prompt.txt` inside those folders is the exact prompt used at that stage.
 
 ## Run it end-to-end
 
